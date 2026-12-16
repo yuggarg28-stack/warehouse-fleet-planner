@@ -1,0 +1,7 @@
+node_modules/
+dist/
+planner-cpp/build/
+backend/.env
+frontend/.env
+backend/data/runs.json
+*.log
