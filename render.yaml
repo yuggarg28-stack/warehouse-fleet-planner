@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: fleetwise-warehouse-planner
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix backend && npm ci --prefix frontend && mkdir -p planner-cpp/build && g++ -std=c++17 -O2 planner-cpp/src/main.cpp -o planner-cpp/build/warehouse_planner && VITE_API_URL=/api npm run build --prefix frontend
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
